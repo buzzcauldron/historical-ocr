@@ -53,7 +53,7 @@ else
   JOB="${REPO}/jobs/_bench_blacknews/export"
   cp "$JOB/BlackNews_19700110_002.txt" "$OUT/" 2>/dev/null || true
   cp "$JOB/BlackNews_19700110_002.review.json" "$OUT/" 2>/dev/null || true
-  ln -sfn "$OUT" "${BENCH_DIR}/blacknews_latest"
+  (cd "${BENCH_DIR}" && ln -sfn "blacknews_${STAMP}" blacknews_latest)
   echo "blacknews snapshot → $OUT"
   rm -rf "${REPO}/jobs/_bench_blacknews"
 fi
