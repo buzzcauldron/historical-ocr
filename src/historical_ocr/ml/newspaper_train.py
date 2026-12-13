@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+from historical_ocr.ml.diplomatic_eval import record_is_firewalled
 from historical_ocr.ml.newspaper_gt import load_manifest as load_gt_manifest
 
 DEFAULT_TRAIN_ROOT = Path("data/newspaper_ocr")
@@ -81,6 +82,9 @@ def prepare_training_corpus(
             continue
         n = 0
         for record_id, rec in _iter_source_records(corpus):
+            if record_is_firewalled(rec):
+                _log(f"firewall skip: {record_id}")
+                continue
             split = str(rec.get("split") or "train")
             if split not in ("train", "val"):
                 split = "train"

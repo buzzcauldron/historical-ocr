@@ -70,6 +70,7 @@ dependencies = [
   "scipy>=1.10",
   # OCR engine
   "pytesseract>=0.3.10",
+  "python-Levenshtein>=0.25",
   # GUI
   "tkinterdnd2>=0.4.0",
   # LLM providers (Medium / High quality tiers)

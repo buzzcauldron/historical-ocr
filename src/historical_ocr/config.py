@@ -59,6 +59,9 @@ OcrCombination = Literal[
     "tesseract_only",
     "tesseract_then_clean",
     "pdf_text_first",
+    "pero",
+    "pero_only",
+    "pero_then_clean",
 ]
 
 
@@ -382,6 +385,18 @@ class Settings(BaseSettings):
     ocr_combination: str = Field(
         default="tesseract_then_clean",
         validation_alias="HISTORICAL_OCR_OCR_COMBINATION",
+    )
+    pero_engine_dir: Path | None = Field(
+        default=None,
+        validation_alias="HISTORICAL_OCR_PERO_ENGINE",
+    )
+    pero_python: Path | None = Field(
+        default=None,
+        validation_alias="HISTORICAL_OCR_PERO_PYTHON",
+    )
+    pero_use_cpu: bool | None = Field(
+        default=None,
+        validation_alias="HISTORICAL_OCR_PERO_USE_CPU",
     )
     normalization_mode: NormalizationMode = Field(
         default="normalized",

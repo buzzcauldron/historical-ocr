@@ -44,6 +44,21 @@ def test_print_selector_tesseract_then_clean() -> None:
     assert plan.backends == ("tesseract",)
 
 
+def test_print_selector_pero() -> None:
+    spec = load_print_doc_type("eebo_blackletter")
+    only = plan_print_execution(
+        Settings(ocr_combination="pero_only"), spec, pdf_available=False
+    )
+    assert only.kind == PrintPlanKind.PERO_ONLY
+    assert only.backends == ("pero",)
+    assert only.run_clean is False
+    cleaned = plan_print_execution(
+        Settings(ocr_combination="pero"), spec, pdf_available=False
+    )
+    assert cleaned.kind == PrintPlanKind.PERO_THEN_CLEAN
+    assert cleaned.backends == ("pero",)
+
+
 def test_print_selector_pdf_text_first() -> None:
     spec = load_print_doc_type("modern_historical")
     s = Settings(ocr_combination="pdf_text_first")

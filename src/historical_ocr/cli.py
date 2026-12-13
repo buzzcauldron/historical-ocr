@@ -272,12 +272,18 @@ def cmd_cnn_fetch(args: argparse.Namespace) -> int:
 def cmd_gt_eval(args: argparse.Namespace) -> int:
     from historical_ocr.ml.gt_eval import eval_newspaper_gt
 
+    from historical_ocr.config import Settings
+
+    settings = None
+    if getattr(args, "ocr_combination", None):
+        settings = Settings(ocr_combination=args.ocr_combination)
     report = eval_newspaper_gt(
         Path(args.gt_dir).expanduser().resolve(),
         split=args.split,
         limit=args.limit,
         out_dir=Path(args.out).expanduser().resolve() if args.out else None,
         preset=args.preset,
+        settings=settings,
         log_fn=lambda m: print(m, file=sys.stderr),
     )
     print(json.dumps(
@@ -291,6 +297,50 @@ def cmd_gt_eval(args: argparse.Namespace) -> int:
         indent=2,
     ))
     return 0 if report["scored"] else 1
+
+
+def cmd_gt_diplomatic(args: argparse.Namespace) -> int:
+    from historical_ocr.ml.diplomatic_eval import ground_proposal, score_directory
+
+    predictions: dict[str, Path] = {}
+    if args.pero_pred:
+        predictions["pero"] = Path(args.pero_pred)
+    if args.tesseract_pred:
+        predictions["tesseract"] = Path(args.tesseract_pred)
+    if not predictions:
+        print("error: pass --pero-pred and/or --tesseract-pred", file=sys.stderr)
+        return 1
+    report = score_directory(Path(args.slice).expanduser().resolve(), predictions)
+    if args.proposal and args.pero_pred:
+        proposal_dir = Path(args.proposal).expanduser().resolve()
+        pero_dir = Path(args.pero_pred).expanduser().resolve()
+        gated = []
+        for page in report["engines"].get("pero", {}).get("pages", []):
+            rid = page.get("record_id")
+            if not rid:
+                continue
+            pero_path = pero_dir / f"{rid}.txt"
+            prop_path = proposal_dir / f"{rid}.txt"
+            if not pero_path.is_file() or not prop_path.is_file():
+                continue
+            result = ground_proposal(
+                pero_path.read_text(encoding="utf-8").splitlines(),
+                prop_path.read_text(encoding="utf-8").splitlines(),
+            )
+            gated.append(
+                {
+                    "record_id": rid,
+                    "rejected_proposal_lines": result["rejected_count"],
+                    "unsupported_tokens": result["unsupported_token_count"],
+                }
+            )
+        report["proposal_gate"] = {
+            "rule": "PERO lines stay unless a person accepts the replacement",
+            "pages": gated,
+        }
+    print(json.dumps(report, indent=2))
+    scored = sum(int(block.get("scored") or 0) for block in report["engines"].values())
+    return 0 if scored else 1
 
 
 def cmd_gt_validate(args: argparse.Namespace) -> int:
@@ -696,8 +746,11 @@ def build_parser() -> argparse.ArgumentParser:
             "tesseract_only",
             "tesseract_then_clean",
             "pdf_text_first",
+            "pero",
+            "pero_only",
+            "pero_then_clean",
         ],
-        help="Print OCR pipeline variant",
+        help="Print OCR pipeline variant (pero = newspaper-microfilm engine, then clean)",
     )
     run.add_argument(
         "--clean",
@@ -986,7 +1039,42 @@ def build_parser() -> argparse.ArgumentParser:
         help="Quality preset to benchmark (default medium = production)",
     )
     gt_eval.add_argument("--out", help="Eval run directory (default: <gt-dir>/eval/<timestamp>)")
+    gt_eval.add_argument(
+        "--ocr-combination",
+        default=None,
+        choices=["pero", "pero_only", "pero_then_clean"],
+        help="Score the PERO print engine instead of Tesseract (val split stays held out)",
+    )
     gt_eval.set_defaults(func=cmd_gt_eval)
+
+    gt_diplomatic = gt_sub.add_parser(
+        "diplomatic",
+        help="Score engines on the human diplomatic slice (not LOC OCR, not for training)",
+    )
+    gt_diplomatic.add_argument(
+        "--slice",
+        default="data/newspaper_gt/diplomatic/slice.json",
+        help="Firewall slice of checked lines and entity cards",
+    )
+    gt_diplomatic.add_argument(
+        "--pero-pred",
+        type=Path,
+        default=None,
+        help="Directory of <record_id>.txt from the PERO engine",
+    )
+    gt_diplomatic.add_argument(
+        "--tesseract-pred",
+        type=Path,
+        default=None,
+        help="Directory of <record_id>.txt from Tesseract",
+    )
+    gt_diplomatic.add_argument(
+        "--proposal",
+        type=Path,
+        default=None,
+        help="Proposal lines to gate against PERO (a line is kept only if a person accepts it)",
+    )
+    gt_diplomatic.set_defaults(func=cmd_gt_diplomatic)
 
     gt_validate = gt_sub.add_parser(
         "validate",

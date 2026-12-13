@@ -1,0 +1,316 @@
+{
+  "firewall": "human_diplomatic_not_for_training",
+  "slice": "data/newspaper_gt/diplomatic/slice.json",
+  "reference": "human diplomatic span; not Library of Congress OCR; not for training",
+  "engines": {
+    "pero": {
+      "pages": [
+        {
+          "record_id": "sn82014385_1809-07-08_p1_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 192,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 8,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 4,
+          "entity_scored": 4,
+          "entity_exact": 1.0
+        },
+        {
+          "record_id": "sn82014385_1809-12-13_p4_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 23,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 1,
+          "long_s_kept": 1,
+          "long_s_agreement": 1.0,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 1,
+          "entity_exact": 1.0
+        },
+        {
+          "record_id": "sn82014385_1810-05-30_p3_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 28,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 0,
+          "entity_exact": null
+        },
+        {
+          "record_id": "sn82014782_1789-03-21_p1_e2",
+          "recovery_cer": 0.211538,
+          "ref_chars": 52,
+          "substitutions": 10,
+          "deletions": 1,
+          "inner_insertions": 16,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 2,
+          "entity_scored": 3,
+          "entity_exact": 0.6666666666666666
+        },
+        {
+          "record_id": "sn82014385_1809-12-06_p3_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 44,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 1,
+          "entity_exact": 1.0
+        },
+        {
+          "record_id": "sn82014385_1809-12-09_p4_e1",
+          "recovery_cer": 0.04,
+          "ref_chars": 25,
+          "substitutions": 1,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 1,
+          "entity_exact": 0.0
+        },
+        {
+          "record_id": "sn82014385_1810-04-11_p3_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 53,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 1,
+          "entity_exact": 1.0
+        },
+        {
+          "record_id": "sn82014385_1809-12-06_p4_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 26,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 0,
+          "entity_exact": null
+        }
+      ],
+      "scored": 8,
+      "mean_recovery_cer": 0.031442,
+      "entity_hits": 9,
+      "entity_scored": 11,
+      "illegible_fills": 0,
+      "long_s_ref": 1,
+      "long_s_kept": 1,
+      "long_s_agreement": 1.0
+    },
+    "tesseract": {
+      "pages": [
+        {
+          "record_id": "sn82014385_1809-07-08_p1_e1",
+          "recovery_cer": 0.286458,
+          "ref_chars": 192,
+          "substitutions": 3,
+          "deletions": 52,
+          "inner_insertions": 1,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 4,
+          "entity_exact": 0.25
+        },
+        {
+          "record_id": "sn82014385_1809-12-13_p4_e1",
+          "recovery_cer": 0.086957,
+          "ref_chars": 23,
+          "substitutions": 2,
+          "deletions": 0,
+          "inner_insertions": 2,
+          "long_s_ref": 1,
+          "long_s_kept": 0,
+          "long_s_agreement": 0.0,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 1,
+          "entity_exact": 0.0
+        },
+        {
+          "record_id": "sn82014385_1810-05-30_p3_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 28,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 0,
+          "entity_exact": null
+        },
+        {
+          "record_id": "sn82014782_1789-03-21_p1_e2",
+          "recovery_cer": 0.365385,
+          "ref_chars": 52,
+          "substitutions": 13,
+          "deletions": 6,
+          "inner_insertions": 13,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 3,
+          "entity_exact": 0.3333333333333333
+        },
+        {
+          "record_id": "sn82014385_1809-12-06_p3_e1",
+          "recovery_cer": 0.022727,
+          "ref_chars": 44,
+          "substitutions": 0,
+          "deletions": 1,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 1,
+          "entity_exact": 1.0
+        },
+        {
+          "record_id": "sn82014385_1809-12-09_p4_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 25,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 1,
+          "entity_scored": 1,
+          "entity_exact": 1.0
+        },
+        {
+          "record_id": "sn82014385_1810-04-11_p3_e1",
+          "recovery_cer": 0.037736,
+          "ref_chars": 53,
+          "substitutions": 2,
+          "deletions": 0,
+          "inner_insertions": 5,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 1,
+          "entity_exact": 0.0
+        },
+        {
+          "record_id": "sn82014385_1809-12-06_p4_e1",
+          "recovery_cer": 0.0,
+          "ref_chars": 26,
+          "substitutions": 0,
+          "deletions": 0,
+          "inner_insertions": 0,
+          "long_s_ref": 0,
+          "long_s_kept": 0,
+          "long_s_agreement": null,
+          "illegible_fills": 0,
+          "entity_hits": 0,
+          "entity_scored": 0,
+          "entity_exact": null
+        }
+      ],
+      "scored": 8,
+      "mean_recovery_cer": 0.099908,
+      "entity_hits": 4,
+      "entity_scored": 11,
+      "illegible_fills": 0,
+      "long_s_ref": 1,
+      "long_s_kept": 0,
+      "long_s_agreement": 0.0
+    }
+  },
+  "proposal_gate": {
+    "rule": "PERO lines stay unless a person accepts the replacement",
+    "pages": [
+      {
+        "record_id": "sn82014385_1809-07-08_p1_e1",
+        "rejected_proposal_lines": 391,
+        "unsupported_tokens": 552
+      },
+      {
+        "record_id": "sn82014385_1809-12-13_p4_e1",
+        "rejected_proposal_lines": 412,
+        "unsupported_tokens": 638
+      },
+      {
+        "record_id": "sn82014385_1810-05-30_p3_e1",
+        "rejected_proposal_lines": 475,
+        "unsupported_tokens": 817
+      },
+      {
+        "record_id": "sn82014782_1789-03-21_p1_e2",
+        "rejected_proposal_lines": 318,
+        "unsupported_tokens": 570
+      },
+      {
+        "record_id": "sn82014385_1809-12-06_p3_e1",
+        "rejected_proposal_lines": 292,
+        "unsupported_tokens": 351
+      },
+      {
+        "record_id": "sn82014385_1809-12-09_p4_e1",
+        "rejected_proposal_lines": 484,
+        "unsupported_tokens": 750
+      },
+      {
+        "record_id": "sn82014385_1810-04-11_p3_e1",
+        "rejected_proposal_lines": 349,
+        "unsupported_tokens": 481
+      },
+      {
+        "record_id": "sn82014385_1809-12-06_p4_e1",
+        "rejected_proposal_lines": 363,
+        "unsupported_tokens": 562
+      }
+    ]
+  }
+}

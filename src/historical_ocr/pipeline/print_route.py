@@ -207,16 +207,25 @@ def ocr_single_page(
         psm = spec.tesseract_psm if spec else 6
         preprocess = spec.preprocess if spec else {}
         t_ocr = time.perf_counter()
-        layout = run_tesseract_backend(
-            image,
-            lang=lang,
-            psm=psm,
-            preprocess=preprocess,
-            settings=settings,
-            print_spec=spec,
-            ink_layout=ink_layout,
-            log_fn=_log,
-        )
+        if "pero" in plan.backends:
+            from historical_ocr.ocr.pero import run_pero_backend
+
+            # Damage retry and TrOCR would replace PERO lines with another engine.
+            settings = settings.model_copy(
+                update={"damage_retry_enabled": False, "trocr_enabled": False}
+            )
+            layout = run_pero_backend(image, settings=settings, log_fn=_log)
+        else:
+            layout = run_tesseract_backend(
+                image,
+                lang=lang,
+                psm=psm,
+                preprocess=preprocess,
+                settings=settings,
+                print_spec=spec,
+                ink_layout=ink_layout,
+                log_fn=_log,
+            )
         ocr_s = time.perf_counter() - t_ocr
         t_post = time.perf_counter()
         layout, counts = postprocess_layout(

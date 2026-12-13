@@ -1,0 +1,92 @@
+{
+  "firewall": "human_diplomatic_not_for_training",
+  "scope": "checked_lines",
+  "read_on": "2026-12-11",
+  "note": "Checked lines were read from line crops of the held-out val images. This file is not Library of Congress OCR and must not be used for training. Unchecked body text is omitted on purpose. A partial span is scored by recovery inside the hypothesis, not by punishing the engine for the rest of the page.",
+  "pages": [
+    {
+      "record_id": "sn82014385_1809-07-08_p1_e1",
+      "lines": [
+        "THE DELAWARE GAZETTE.",
+        "VOL. I.]",
+        "WILMINGTON, SATURDAY, JULY 8, 1809.",
+        "Printed and Published",
+        "On Wednesdays and Saturdays,",
+        "BY JOSEPH JONES,",
+        "In Market street, a few dooks above the Bank of",
+        "Delaware."
+      ],
+      "entities": [
+        {"id": "masthead", "kind": "title", "text": "THE DELAWARE GAZETTE."},
+        {"id": "date_line", "kind": "date", "text": "WILMINGTON, SATURDAY, JULY 8, 1809."},
+        {"id": "printer", "kind": "person", "text": "JOSEPH JONES"},
+        {"id": "imprint", "kind": "place", "text": "a few dooks above the Bank of"}
+      ]
+    },
+    {
+      "record_id": "sn82014385_1809-12-13_p4_e1",
+      "lines": [
+        "proaching Con\u017fumptions."
+      ],
+      "entities": [
+        {"id": "long_s_word", "kind": "spelling", "text": "Con\u017fumptions."}
+      ],
+      "note": "Medial letter is long s, recorded as U+017F. The line is the left column only."
+    },
+    {
+      "record_id": "sn82014385_1810-05-30_p3_e1",
+      "lines": [
+        "distinguished consideration."
+      ],
+      "entities": []
+    },
+    {
+      "record_id": "sn82014782_1789-03-21_p1_e2",
+      "lines": [
+        "KENTUCKY GAZETTE",
+        "LEXINGTON: Printed by JOHN BRADFORD"
+      ],
+      "entities": [
+        {"id": "masthead", "kind": "title", "text": "KENTUCKY GAZETTE"},
+        {"id": "place", "kind": "place", "text": "LEXINGTON"},
+        {"id": "printer", "kind": "person", "text": "JOHN BRADFORD"}
+      ],
+      "note": "Masthead is letterspaced on the page. The imprint line continues past BRADFORD; only the checked prefix is stored."
+    },
+    {
+      "record_id": "sn82014385_1809-12-06_p3_e1",
+      "lines": [
+        "rival of the order in the United States, and"
+      ],
+      "entities": [
+        {"id": "polity", "kind": "place", "text": "United States"}
+      ]
+    },
+    {
+      "record_id": "sn82014385_1809-12-09_p4_e1",
+      "lines": [
+        "(Late Richaid Lee & Son.)"
+      ],
+      "entities": [
+        {"id": "firm", "kind": "person", "text": "Richaid Lee & Son."}
+      ],
+      "note": "The glyph reads Richaid on the crop. It was not normalized to Richard."
+    },
+    {
+      "record_id": "sn82014385_1810-04-11_p3_e1",
+      "lines": [
+        "dinand VII's had united, and public tranquillity per-"
+      ],
+      "entities": [
+        {"id": "regnal", "kind": "person", "text": "VII's"}
+      ]
+    },
+    {
+      "record_id": "sn82014385_1809-12-06_p4_e1",
+      "lines": [
+        "be discharged from prison."
+      ],
+      "entities": []
+    }
+  ]
+}

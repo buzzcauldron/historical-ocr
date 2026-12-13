@@ -71,6 +71,9 @@ def main() -> int:
         gt_txt = p.with_suffix(".gt.txt")
         if not gt_txt.is_file():
             continue
+        if "diplomatic" in p.parts:
+            held_out.append(p)
+            continue
         if line_belongs_to_val(p, val_stems):
             held_out.append(p)
         else:

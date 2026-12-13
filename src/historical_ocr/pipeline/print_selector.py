@@ -11,13 +11,17 @@ from historical_ocr.config import Settings
 from historical_ocr.document_types.print_types import PrintDocumentTypeSpec
 from historical_ocr.lib.layout_ocr import LayoutOcrResult
 
-PrintOcrBackend = Literal["tesseract", "pdf_text"]
+PrintOcrBackend = Literal["tesseract", "pdf_text", "pero"]
+
+PERO_COMBINATIONS = frozenset({"pero", "pero_only", "pero_then_clean"})
 
 
 class PrintPlanKind(str, Enum):
     TESSERACT_ONLY = "tesseract_only"
     PDF_TEXT_FIRST = "pdf_text_first"
     TESSERACT_THEN_CLEAN = "tesseract_then_clean"
+    PERO_ONLY = "pero_only"
+    PERO_THEN_CLEAN = "pero_then_clean"
 
 
 @dataclass(frozen=True)
@@ -42,6 +46,7 @@ def _effective_combination(settings: Settings, spec: PrintDocumentTypeSpec | Non
         "shell": "tesseract_then_clean",
         "shell_print": "tesseract_then_clean",
         "transcription_shell": "tesseract_then_clean",
+        "pero": "pero_then_clean",
     }
     return aliases.get(raw, raw)
 
@@ -67,6 +72,22 @@ def plan_print_execution(
             kind=PrintPlanKind.TESSERACT_ONLY,
             backends=("tesseract",),
             run_clean=False,
+            spec=spec,
+        )
+
+    if combo == "pero_only":
+        return PrintExecutionPlan(
+            kind=PrintPlanKind.PERO_ONLY,
+            backends=("pero",),
+            run_clean=False,
+            spec=spec,
+        )
+
+    if combo == "pero_then_clean":
+        return PrintExecutionPlan(
+            kind=PrintPlanKind.PERO_THEN_CLEAN,
+            backends=("pero",),
+            run_clean=settings.clean_print,
             spec=spec,
         )
 

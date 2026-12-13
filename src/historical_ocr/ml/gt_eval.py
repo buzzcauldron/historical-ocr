@@ -112,8 +112,11 @@ def ocr_page_with_preset(
     settings: Settings | None = None,
 ) -> str:
     """Run print OCR using the same quality tier as production (no LLM)."""
-    from historical_ocr.pipeline.print_selector import run_tesseract_backend
+    from historical_ocr.pipeline.print_selector import PERO_COMBINATIONS, run_tesseract_backend
 
+    requested = ""
+    if settings is not None:
+        requested = (settings.ocr_combination or "").strip().lower()
     s = apply_tier_for_run(settings or Settings(), preset)
     s = s.model_copy(
         update={
@@ -132,17 +135,29 @@ def ocr_page_with_preset(
         spec = load_print_doc_type(name)
         s = apply_print_doc_type(s, spec)
 
-    lang = spec.tesseract_lang if spec else s.tesseract_lang
-    psm = spec.tesseract_psm if spec else 6
-    preprocess = spec.preprocess if spec else {}
-    layout = run_tesseract_backend(
-        image,
-        lang=lang,
-        psm=psm,
-        preprocess=preprocess,
-        settings=s,
-        print_spec=spec,
-    )
+    if requested in PERO_COMBINATIONS or requested == "pero":
+        from historical_ocr.ocr.pero import run_pero_backend
+
+        s = s.model_copy(
+            update={
+                "ocr_combination": requested,
+                "damage_retry_enabled": False,
+                "trocr_enabled": False,
+            }
+        )
+        layout = run_pero_backend(image, settings=s)
+    else:
+        lang = spec.tesseract_lang if spec else s.tesseract_lang
+        psm = spec.tesseract_psm if spec else 6
+        preprocess = spec.preprocess if spec else {}
+        layout = run_tesseract_backend(
+            image,
+            lang=lang,
+            psm=psm,
+            preprocess=preprocess,
+            settings=s,
+            print_spec=spec,
+        )
     return rules_only_clean(layout.full_text, s)
 
 
@@ -289,6 +304,7 @@ def eval_newspaper_gt(
         "mean_wer": round(wer_sum / scored, 6) if scored else None,
         "by_doc_type": doc_type_summary,
         "preset": preset,
+        "ocr_combination": (settings.ocr_combination if settings is not None else None),
         "rules_only": True,
         "at": _now_iso(),
         "pages": page_results,
